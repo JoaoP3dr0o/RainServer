@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Varal Inteligente</title>
+  <style>
+    :root {
+      --primary: #00d9ff;
+      --secondary: #00a2ff;
+      --dark: #121212;
+      --darker: #0a0a0a;
+      --light: #f0f0f0;
+      --success: #ff5555;
+      --warning: #ffaa00;
+      --danger: #00ff88;
+    }
+    
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+    
+    body {
+      background-color: var(--dark);
+      color: var(--light);
+      min-height: 100vh;
+      padding: 20px;
+      line-height: 1.6;
+    }
+    
+    .container {
+      max-width: 1000px;
+      margin: 0 auto;
+      background-color: var(--darker);
+      border-radius: 10px;
+      padding: 30px;
+      box-shadow: 0 0 30px rgba(0, 217, 255, 0.1);
+    }
+    
+    h1 {
+      color: var(--primary);
+      text-align: center;
+      margin-bottom: 30px;
+      font-size: 2.5rem;
+      text-shadow: 0 0 10px rgba(0, 217, 255, 0.3);
+    }
+    
+    h2 {
+      color: var(--secondary);
+      margin-bottom: 15px;
+      border-bottom: 1px solid rgba(0, 210, 255, 0.2);
+      padding-bottom: 8px;
+    }
+    
+    .status, .controls, .logs {
+      background-color: rgba(0, 0, 0, 0.3);
+      border-radius: 8px;
+      padding: 20px;
+      margin-bottom: 25px;
+      border: 1px solid rgba(0, 217, 255, 0.1);
+    }
+    
+    .status p {
+      display: flex;
+      justify-content: space-between;
+      margin-bottom: 10px;
+    }
+    
+    .status p strong {
+      color: var(--primary);
+    }
+    
+    #chuva, #sensor, #servo, #update {
+      color: var(--light);
+      font-weight: bold;
+    }
+    
+    .controls {
+      display: flex;
+      flex-direction: column;
+      gap: 15px;
+    }
+    
+    button {
+      padding: 12px 20px;
+      border: none;
+      border-radius: 6px;
+      font-size: 1rem;
+      font-weight: bold;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      width: 500px;
+      border-radius: 30px;
+      cente
+
+    }
+    
+    button:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+    }
+    
+    button.open {
+      background-color: var(--success);
+      color: #000;
+    }
+    
+    button.close {
+      background-color: var(--danger);
+      color: #fff;
+    }
+    
+    .logs ul {
+      list-style: none;
+      max-height: 300px;
+      overflow-y: auto;
+      padding-right: 10px;
+    }
+    
+    .logs ul::-webkit-scrollbar {
+      width: 6px;
+    }
+    
+    .logs ul::-webkit-scrollbar-track {
+      background: rgba(0, 0, 0, 0.2);
+    }
+    
+    .logs ul::-webkit-scrollbar-thumb {
+      background-color: var(--primary);
+      border-radius: 3px;
+    }
+    
+    .logs li {
+      padding: 10px;
+      margin-bottom: 8px;
+      background-color: rgba(0, 0, 0, 0.2);
+      border-left: 3px solid var(--primary);
+      border-radius: 0 4px 4px 0;
+      animation: fadeIn 0.5s ease;
+    }
+    
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateX(-10px); }
+      to { opacity: 1; transform: translateX(0); }
+    }
+    
+    /* Responsividade */
+    @media (max-width: 768px) {
+      .container {
+        padding: 15px;
+      }
+      
+      h1 {
+        font-size: 1.8rem;
+      }
+    }
+  </style>
+</head>
+<body>
+
+<div class="container">
+  <h1>Varal Inteligente</h1>
+
+  <div class="status">
+    <h2>Status Atual</h2>
+    <p><strong>Chuva:</strong> <span id="chuva">---</span></p>
+    <p><strong>Valor do Sensor:</strong> <span id="sensor">---</span></p>
+    <p><strong>Posição do Varal:</strong> <span id="servo">---</span></p>
+    <p><strong>Última atualização:</strong> <span id="update">---</span></p>
+  </div>
+
+  <div class="controls">
+    <h2>Controle Manual</h2>
+    <button class="close" onclick="controlarVaral(90)">Abrir Varal</button>
+    <button class="open" onclick="controlarVaral(0)">Fechar Varal</button>
+  </div>
+
+  <div class="logs">
+    <h2>Logs de Eventos</h2>
+    <ul id="logs">
+      <li>Carregando...</li>
+    </ul>
+  </div>
+</div>
+
+<script src="js/main.js"></script>
+</body>
+</html>

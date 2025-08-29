@@ -1,0 +1,61 @@
+body {
+    font-family: Arial, sans-serif;
+    background-color: #f0f4f8;
+    margin: 0;
+    padding: 0;
+  }
+  
+  .container {
+    max-width: 800px;
+    margin: 30px auto;
+    background: #fff;
+    padding: 20px;
+    border-radius: 10px;
+    box-shadow: 0 0 15px rgba(0,0,0,0.1);
+  }
+  
+  h1 {
+    text-align: center;
+    color: #333;
+  }
+  
+  .status, .controls, .logs {
+    margin-bottom: 30px;
+  }
+  
+  .status p {
+    font-size: 1.1em;
+  }
+  
+  button {
+    padding: 10px 20px;
+    margin: 5px;
+    height: 60px;
+    width: 1000px;
+    border: none;
+    border-radius: 25px;
+    cursor: pointer;
+  }
+  
+  button.open {
+    background-color: red;
+    color: white;
+  }
+  
+  button.close {
+    background-color: green;
+    color: white;
+  }
+  
+  .logs ul {
+    list-style: none;
+    padding: 0;
+  }
+  
+  .logs li {
+    background: #e9ecef;
+    margin: 5px 0;
+    padding: 10px;
+    border-radius: 5px;
+  }
+  
